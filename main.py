@@ -23,11 +23,19 @@ def output_folder() -> Path:
     return Path("/output")
 
 
-def main() -> None:
-    folder = output_folder()
+def write_entry(folder: Path) -> Path:
+    # One sentence only, short enough for the taped-up sign. A real
+    # check, not an assert, so python -O cannot skip the guard.
+    if not 1 <= len(RULE) <= 180 or "\n" in RULE:
+        raise ValueError("entry must be one short single-line sentence")
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / "entry.txt"
     target.write_text(RULE, encoding="utf-8")
+    return target
+
+
+def main() -> None:
+    write_entry(output_folder())
     print(RULE)
 
 
