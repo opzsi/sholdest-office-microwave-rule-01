@@ -3,6 +3,8 @@
 The whole entry is a single sentence, written exactly as it would
 appear taped above the microwave door. Running this file puts that
 sentence in entry.txt inside the output folder and prints it too.
+The output folder can be overridden with MAKEFUN_OUTPUT_DIR, which
+keeps local test runs from touching the harness output path.
 """
 
 import os
